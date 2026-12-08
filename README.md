@@ -50,17 +50,18 @@ Schemas, tables, columns, views and functions are suggested as you type, each co
 
 ### Schema browser
 
-Choose **Open Schemas** on a connection to browse its schemas, tables, views, materialized query tables, functions and procedures. Each table has tabs for:
+Choose **Open Schemas** on a connection to browse its schemas, tables, views, logical files, materialized query tables, functions and procedures. Each table has tabs for:
 
 - **Info**: the table's catalog details.
 - **Columns**: names, types, lengths, nullability, headings and text.
 - **Table Keys** and **Foreign Keys**: constraints and the relationships they define.
+- **Referenced By**: the foreign keys in other tables that point at this one. On this tab and Foreign Keys, the other table's name opens it.
 - **Indexes**: existing indexes.
 - **Advised Indexes**: DB2's own index advice, with generated `CREATE INDEX` DDL you can run from the tab.
 - **Triggers**: each trigger's definition, with the source of an external trigger's program.
 - **Data**: browse, search and edit the table's rows.
 
-A materialized query table has the tabs that apply to it, plus **Definition**, the select statement it was created from.
+A materialized query table has the tabs that apply to it, plus **Definition**, the select statement it was created from. A logical file opens like a view, with its key fields, access path, select/omit and the DDS source it was created from.
 
 ![The schema browser's Columns tab](images/readme/schema-columns.png)
 
@@ -73,7 +74,7 @@ On the **Data** tab, choose **Edit Data** to add, change, duplicate and delete r
 ### Diagrams
 
 - **DB2: New Diagram** creates a `.db2diagram` file that opens in an entity-relationship editor.
-- Add tables from a searchable tree, and pull in tables a relationship points to that the diagram is missing.
+- Add tables from a searchable tree, and pull in related tables the diagram is missing, in either direction of a relationship.
 - Relationships come from the real foreign key constraints, drawn with crow's-foot cardinality.
 - Automatic layout, filtering, an overview map, and **Sync with Database** to pick up catalog changes.
 - A `.db2diagram` file is draw.io-compatible XML. Diagrams export to `.drawio`, DBML or Frictionless Table Schema, so you can open one outside VS Code or hand it to another tool.
@@ -82,7 +83,7 @@ On the **Data** tab, choose **Edit Data** to add, change, duplicate and delete r
 
 ### SQL formatting
 
-`Ctrl+Shift+F` (**DB2: Format SQL**), or VS Code's own **Format Document** and **Format Selection**, reformats SQL to your settings: indentation, keyword case, line wrapping and clause layout. Choose **Edit Formatting** in the Settings view to adjust them with a live preview. SQL embedded in RPG or COBOL source is recognized and formatted too.
+`Ctrl+Shift+F` (**DB2: Format SQL**), or VS Code's own **Format Document** and **Format Selection**, reformats SQL to your settings: indentation, keyword case, line wrapping and clause layout. Choose **Edit Formatting** in the Settings view to adjust them with a live preview. SQL embedded in RPG or COBOL source is recognized and formatted too, and a query built in Java, C# or JavaScript/TypeScript code and pasted into a SQL file formats as the SQL it builds.
 
 ![Formatting a one-line query](images/readme/formatting.gif)
 

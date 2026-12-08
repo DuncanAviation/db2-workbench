@@ -8,6 +8,8 @@ Odd minor versions (0.1.x, 0.3.x) are published to the Marketplace's pre-release
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-08
+
 ### Added
 
 - **Set Password.** The connection editor has a Set Password button for when your password changes on the host. It asks for the new password and replaces the stored one; cancelling leaves the stored password as it was. It works on a new connection too, before it is saved or tested.
